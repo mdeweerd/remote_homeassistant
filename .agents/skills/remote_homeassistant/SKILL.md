@@ -37,8 +37,8 @@ Load and follow this file before touching anything in this repository.
 - CI: .github/workflows/ci.yaml (ruff, hassfest, HACS, structural
   harness, tests matrix), release.yaml (version check, notes from
   CHANGELOG.md, tag and publish), weekly.yaml (early warning on the
-  newest Home Assistant), ai-analysis.yml (contract followup on
-  issues and pull requests).
+  newest Home Assistant). No analysis workflow: this repository is a
+  fork, and the analysis of reports belongs to the upstream tracker.
 
 ## Pinned references
 
