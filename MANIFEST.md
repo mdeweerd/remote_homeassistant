@@ -11,7 +11,6 @@ deletion or move (enforced by the harness).
 | `.github/ISSUE_TEMPLATE/feature_request.yml` | Feature request form, contract header. |
 | `.github/dependabot.yml` | Dependabot configuration. |
 | `.github/pull_request_template.md` | Pull request template carrying the reporting contract. |
-| `.github/workflows/ai-analysis.yml` | AI analysis followup on issues and pull requests. |
 | `.github/workflows/ci.yaml` | CI: ruff, hassfest, HACS, structural harness, tests matrix. |
 | `.github/workflows/release.yaml` | Version check, notes from CHANGELOG.md, tag and publish. |
 | `.github/workflows/weekly.yaml` | Weekly early warning on the newest Home Assistant. |
