@@ -35,10 +35,11 @@ workflow set are the baseline every later phase stands on.
    host-independent stage alone.
 6. Tracker. Pull request template carrying the reporting contract; the
    contract as the header of both issue forms (their domain-specific
-   fields stay); the AI analysis workflow on issues and pull requests.
-   Done. Template, headers and workflow on the setup branch; the
-   workflow needs the analysis API key as a repository secret, an owner
-   action tracked in TODO.md.
+   fields stay).
+   Done. Template and headers on the setup branch; no analysis
+   workflow: this repository is a fork of custom-components/
+   remote_homeassistant, and the analysis of reports belongs to the
+   upstream tracker, so it is not installed on forks.
 7. Action log. The session journal lives in the maintainer's private
    wiki, outside this repository, append-only.
    Done. First entry written with the session that delivered this phase.
@@ -46,8 +47,7 @@ workflow set are the baseline every later phase stands on.
 Acceptance line, phase 0: the harness selftest and real run pass
 locally; the unchanged CI jobs (ruff, hassfest, HACS, pytest matrix)
 stay green on the delivered tree; security pass: no secret in any
-pushed file, the analysis workflow reads the event payload from its
-file instead of interpolating it, permissions minimal per workflow.
+pushed file, permissions minimal per workflow.
 
 ## Phase 1: on demand
 
