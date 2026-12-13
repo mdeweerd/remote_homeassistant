@@ -43,6 +43,14 @@ workflow set are the baseline every later phase stands on.
 7. Action log. The session journal lives in the maintainer's private
    wiki, outside this repository, append-only.
    Done. First entry written with the session that delivered this phase.
+8. Pre-commit, on demand. `.pre-commit-config.yaml`, check-only hooks:
+   bandit at medium severity and above, ruff at the CI pin, JSON/YAML
+   sanity, merge-conflict markers, private keys; a CI job runs
+   `pre-commit run --all-files`.
+   Done. Delivered on demand after the security scan of the
+   integration code; auto-fixing hooks are deliberately absent,
+   nothing rewrites the tree. Same commit as the NFR-3 and manifest
+   updates.
 
 Acceptance line, phase 0: the harness selftest and real run pass
 locally; the unchanged CI jobs (ruff, hassfest, HACS, pytest matrix)
@@ -63,6 +71,4 @@ pushed file, permissions minimal per workflow.
 
 - Deliberate, reviewed sync from the upstream project this repository
   derives from; never automatic.
-- Pre-commit adoption, if the hook set earns its cost over the CI jobs
-  that already run.
 - Pinning the runner image, if a baseline ever depends on it.

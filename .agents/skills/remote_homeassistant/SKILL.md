@@ -34,8 +34,13 @@ Load and follow this file before touching anything in this repository.
   scripts/run-tests.sh (staged local mirror of the CI run;
   REQUIREMENTS selects the matrix leg, --struct-only runs the
   host-independent stage alone).
+- Pre-commit: .pre-commit-config.yaml, check-only hooks (bandit at
+  medium severity and above, ruff at the CI pin, JSON/YAML sanity,
+  merge-conflict markers, private keys). pipx install pre-commit,
+  pre-commit install locally; the CI job runs pre-commit run
+  --all-files. Nothing rewrites files.
 - CI: .github/workflows/ci.yaml (ruff, hassfest, HACS, structural
-  harness, tests matrix), release.yaml (version check, notes from
+  harness, pre-commit, tests matrix), release.yaml (version check, notes from
   CHANGELOG.md, tag and publish), weekly.yaml (early warning on the
   newest Home Assistant). No analysis workflow: this repository is a
   fork, and the analysis of reports belongs to the upstream tracker.
@@ -48,6 +53,8 @@ Load and follow this file before touching anything in this repository.
 - ruff 0.17.4; pytest-homeassistant 2026.12.0 with
   requirements_test.txt, pytest-homeassistant-custom-component 0.13.192
   with requirements_test_min.txt.
+- bandit 1.9.4 at medium severity and above; pre-commit 4.7.0,
+  pre-commit-hooks v6.0.0, ruff-pre-commit v0.17.4.
 - Coverage floor 90 percent (pyproject.toml, fail_under); raised as
   the xfail tests get fixed, never lowered.
 

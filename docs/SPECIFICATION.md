@@ -100,7 +100,10 @@ registrations.
 - NFR-2 Coverage floor 90 percent, `fail_under` in `pyproject.toml`;
   raised as the xfail tests get fixed, never lowered.
 - NFR-3 Lint: ruff rules E9 and F only. Errors first; a style pass on
-  old code hides them.
+  old code hides them. Pre-commit carries the same ruff at the pin,
+  bandit at medium severity and above, and the JSON/YAML,
+  merge-conflict and private-key checks, as check-only hooks (nothing
+  rewrites files), locally and as a CI job on all files.
 - NFR-4 CI actions pinned to commit SHAs, the version in a trailing
   comment; minimal permissions per workflow.
 - NFR-5 Secrets never in code, logs, diagnostics or tracker templates;
@@ -122,9 +125,10 @@ registrations.
 ## Acceptance criteria summary
 
 CI green end to end on every run: ruff, hassfest, HACS validation,
-structural harness (selftest then real run), and the pytest matrix at
-coverage 90 or above. Every FR above is covered by the named test
-file or, for FR-1, FR-14 and FR-15, by the CI suite as a whole.
+structural harness (selftest then real run), pre-commit (every hook on
+all files), and the pytest matrix at coverage 90 or above. Every FR
+above is covered by the named test file or, for FR-1, FR-14 and FR-15,
+by the CI suite as a whole.
 
 ## Out of scope
 
