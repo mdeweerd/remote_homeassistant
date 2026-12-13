@@ -104,15 +104,15 @@ registrations.
 - NFR-4 CI actions pinned to commit SHAs, the version in a trailing
   comment; minimal permissions per workflow.
 - NFR-5 Secrets never in code, logs, diagnostics or tracker templates;
-  the issue forms warn against pasting them. The analysis API key lives
-  only in the repository secrets.
+  the issue forms warn against pasting them.
 - NFR-6 File manifest: `MANIFEST.md` carries one row per file, updated
   in the same commit as any file addition, deletion or move; the
   structural harness enforces the coverage in CI.
 - NFR-7 Reporting contract on the tracker: telegraphic, reproduction
-  first, no speculation, proposals pinned to commit permalinks; the AI
-  analysis workflow judges reports against it, updates its comment in
-  place, and never interpolates event data into a run script.
+  first, no speculation, proposals pinned to commit permalinks. No
+  analysis workflow in this repository: it is a fork of
+  custom-components/remote_homeassistant, and the analysis of reports
+  belongs to the upstream tracker.
 - NFR-8 Push discipline: work done outside a developer clone lands
   through the repository hosting API, byte-exact, verified by blob SHA
   after every push.
