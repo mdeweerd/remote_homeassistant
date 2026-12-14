@@ -1,0 +1,26 @@
+# Check-only hooks: nothing rewrites files. Auto-fixing hooks are
+# deliberately absent: a style pass on old code hides the errors (NFR-3).
+#
+# Local:      pipx install pre-commit && pre-commit install
+# Everything: pre-commit run --all-files   (what the CI job runs)
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-json        # translations, hacs.json, manifest.json
+      - id: check-yaml        # workflows, services.yaml, issue templates
+      - id: detect-private-key
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.4  # the CI pin: a newer ruff can turn a stable rule set red
+    hooks:
+      - id: ruff              # check only, no --fix
+  - repo: https://github.com/PyCQA/bandit
+    rev: '1.9.4'
+    hooks:
+      - id: bandit
+        # Medium severity and above gate the build. The known low
+        # findings (asserts in the test suite, the api_password constant
+        # name, the two deliberate except-pass handlers) stay local
+        # information: plain `bandit -r custom_components/` shows them.
+        args: ["-ll"]
